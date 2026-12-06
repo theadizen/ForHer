@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="googlebot" content="noindex, nofollow">
+  <meta name="theme-color" content="#000000">
+  <title>For You</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;600&family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./style.css">
+</head>
+<body>
+  <main class="stage" id="stage">
+    <div class="ambient-light" id="ambient-light" aria-hidden="true"></div>
+    <div class="film-vignette" aria-hidden="true"></div>
+
+    <!-- Minimal audio toggle (revealed once playback starts) -->
+    <button
+      id="mute-btn"
+      type="button"
+      class="mute-btn"
+      aria-label="Mute audio"
+      aria-pressed="false"
+      hidden
+    >
+      <svg class="icon-sound-on" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M11 5L6 9H2v6h4l5 4V5z"></path>
+        <path d="M15.54 8.46a5 5 0 0 1 0 7.07"></path>
+        <path d="M18.36 5.64a9 9 0 0 1 0 12.73"></path>
+      </svg>
+      <svg class="icon-sound-off" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M11 5L6 9H2v6h4l5 4V5z"></path>
+        <line x1="22" y1="9" x2="16" y2="15"></line>
+        <line x1="16" y1="9" x2="22" y2="15"></line>
+      </svg>
+    </button>
+
+    <!-- Scene 1: Automatic ASCII Portrait & Private Message CTA -->
+    <section class="scene scene-portrait is-active" id="portrait-scene" aria-label="Portrait">
+      <div class="portrait-frame" id="portrait-frame">
+        <canvas id="portrait-canvas" role="img" aria-label="Illuminated particle portrait"></canvas>
+        <div class="portrait-error" id="portrait-error" hidden role="alert"></div>
+      </div>
+
+      <div class="cta-wrap" id="cta-wrap">
+        <button id="private-btn" type="button" class="private-btn" disabled aria-hidden="true">
+          <svg class="lock-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <rect x="4" y="11" width="16" height="10" rx="2"></rect>
+            <path d="M8 11V7a4 4 0 0 1 8 0v4"></path>
+          </svg>
+          <span>See your private message</span>
+        </button>
+      </div>
+    </section>
+
+    <!-- Scene 2: Intimate Secret Letter Correction -->
+    <section class="scene scene-letter" id="letter-scene" aria-hidden="true">
+      <div class="letter-composition">
+        <p class="letter-line" id="letter-line" aria-label="Tera mera pyaar amar">
+          <span class="strike-target" id="strike-target">
+            <span class="correction-above" id="correction-above" aria-hidden="true">
+              <span class="correction-text" id="correction-text">Tere liye mera</span>
+            </span>
+            <span class="original-prefix" id="original-prefix">Tera mera</span>
+            <svg class="strike-svg" id="strike-svg" viewBox="0 0 220 32" preserveAspectRatio="none" aria-hidden="true">
+              <path
+                class="strike-path"
+                id="strike-path"
+                d="M 4 19 C 52 14, 98 18, 148 15 C 178 13, 198 14, 216 12"
+              />
+            </svg>
+          </span><span class="unchanged-suffix"> pyaar amar</span>
+        </p>
+      </div>
+    </section>
+
+    <!-- Scene 3: Final Emotional Question -->
+    <section class="scene scene-question" id="question-scene" aria-hidden="true">
+      <div class="question-box">
+        <h1 class="question-text" id="question-text">Can we start 2027 together?</h1>
+        <div class="choice-group" role="group" aria-label="Your answer">
+          <button id="btn-yes" type="button" class="choice-btn">Yes</button>
+          <button id="btn-no" type="button" class="choice-btn">No</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Scene 4: Final Ending (No response) -->
+    <section class="scene scene-closing" id="closing-scene" aria-hidden="true">
+      <div class="closing-box">
+        <p class="closing-message" id="closing-message" aria-live="polite"></p>
+      </div>
+    </section>
+  </main>
+
+  <audio id="bg-audio" src="./audio.mp3" preload="auto"></audio>
+  <script src="./script.js" defer></script>
+</body>
+</html>
